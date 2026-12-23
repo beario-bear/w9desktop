@@ -8,6 +8,6 @@ The src/ tree is the consolidated release source: one primary source per applica
 
 The HP libraries and headers are supplied by the existing HP-UX/Windows/9000 installation and are not redistributed. Original Archaic licensing is retained in src/view/Archaic.LICENS; IJG terms are in src/jpeg-6b/README. Archaic and derived GIF code have been adapted for native W9 graphics, HP-UX networking, display/event/resize handling and image viewing. Review upstream attribution and any redistribution terms before public release. No new license for original W9 code is imposed by this archive.
 
-This release requires long-filename HFS on local storage. The 14-byte application workaround has been removed. Development variants and prior executables outside this folder are deliberately retained for rollback. The native release tree is /disk4/w9desktop-v1.1-release. The installed release is /usr/w9desktop; /usr/w9desktop-v1.0 is retained for rollback.
+This release requires long-filename HFS on local storage.
 
-The accepted Word revision adds mouse selection, File/Edit/Format menus, eight-level undo/redo and Markdown import/export. The launcher displays W9 Desktop v1.1. Native builds and tests were run on HP-UX 7; the user confirmed the essential Word functionality. The source archive does not include binaries. See docs/admin.md for building and upgrading.
+Native builds and tests were run on HP-UX 7. The source archive does not include binaries. See docs/admin.md for building and upgrading.
