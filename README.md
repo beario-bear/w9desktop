@@ -2,6 +2,10 @@
 
 Release updated: 22 December 2026. Native HP Windows/9000 applications for HP-UX 7.0, HP 9000 Series 300 (tested on a 9000/370 in LEMU). This is not X11, Motif, or a replacement window server.
 
+<img width="1277" height="1025" alt="image" src="https://github.com/user-attachments/assets/6e10c60e-e650-4d38-9e44-1db09f3136cb" />
+
+
+
 Start with the [User guide](docs/user.md), [Administrator guide](docs/admin.md), [Programmer guide](docs/program.md) and [Development handover](docs/handover.md). See also the historical [v1.1 development notes](docs/v1.1-development.md).
 
 The src/ tree is the consolidated release source: one primary source per application, self-contained shared headers, original JPEG 6b library, Archaic networking/rendering modules, and native tests. config/ contains the tested session and browser scripts and account profile. The configured WRP endpoint is this site's setting; edit it for another installation. build.sh produces native binaries in build/ or absolute W9BUILD. install.sh defaults to /usr/w9desktop and accepts an absolute W9DEST; user-setup.sh creates a profile for an already registered user; swap-setup.sh is optional and privileged. Do not run them over an existing installation. Do not run user-setup.sh to change an existing user profile.
