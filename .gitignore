@@ -1,0 +1,45 @@
+# Native build output
+/build/
+/build-*/
+
+# Compiler and library output
+*.o
+*.a
+*.so
+*.sl
+a.out
+core
+core.*
+
+# JPEG build intermediates
+/src/jpeg-6b/knr/
+/src/jpeg-6b/ansi2knr
+
+# Logs
+*.log
+
+# Temporary and backup files
+*~
+*.bak
+*.orig
+*.rej
+*.new
+*.pre-*
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Development-only directories
+/history/
+
+# Generated packages
+/w9desktop*.tar
+/w9desktop*.tar.gz
+/w9desktop*.tar.gz.sha256
+
+# Desktop metadata
+.DS_Store
+Thumbs.db

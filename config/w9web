@@ -1,0 +1,25 @@
+#!/bin/sh
+# W9 Desktop Archaic launcher. Configuration is data, not shell code.
+: ${W9BIN:=/usr/w9desktop/bin}
+if [ $# = 0 ]; then
+    cfg="$W9BIN/../etc/wrp.conf"
+    if [ -n "$HOME" ] && [ -f "$HOME/.w9wrp" ]; then
+        cfg="$HOME/.w9wrp"
+    fi
+    if [ -f "$cfg" ]; then
+        endpoint=
+        read endpoint < "$cfg"
+        if [ -z "$endpoint" ]; then
+            echo "w9web: empty or unreadable WRP configuration: $cfg" >&2
+            exit 1
+        fi
+    elif [ -n "$W9WRP" ]; then
+        # Compatibility with earlier W9 Desktop profiles.
+        endpoint="$W9WRP"
+    else
+        echo "w9web: configure $cfg (hostname:port)" >&2
+        exit 1
+    fi
+    set -- "$endpoint"
+fi
+exec "$W9BIN/w9web.bin" "$@"

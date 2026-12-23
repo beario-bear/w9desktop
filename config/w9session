@@ -1,0 +1,39 @@
+#!/bin/sh
+# W9 Desktop startup layout for a 1280x1024 Windows/9000 display.
+if [ -z "$W9BIN" ]; then
+    W9BIN=`/bin/dirname "$0"`
+    case "$W9BIN" in /*) ;; *) W9BIN=/usr/w9desktop/bin;; esac
+fi
+PATH=$W9BIN:/bin:/usr/bin:/usr/contrib/bin
+: ${W9WRP:=192.168.0.8:8088}
+export W9BIN PATH W9WRP
+
+# Keep a recovery shell, initially iconified. Its normal position is
+# at bottom left; place the icon clear of the edge and other icons.
+/usr/bin/wsh -ai -l40,480 wconsole
+/usr/bin/wmove -il40,920 wconsole
+/usr/bin/wdisp -bi wconsole
+
+# The window manager may create a concealed terminal called window1.
+# Only reposition that native terminal, not an application with that
+# name. Allow the implicit terminal to appear during initial startup.
+place_term()
+{
+    /usr/bin/wlist -l window1 2>/dev/null |
+        grep '^t0 .c' >/dev/null
+    if [ $? -ne 0 ]; then return 1; fi
+    /usr/bin/wmove -l40,160 window1 &&
+    /usr/bin/wmove -il144,920 window1 &&
+    /usr/bin/wdisp -bi window1
+}
+# Do this once during startup only. No long-running geometry policy.
+(
+    for attempt in 1 2 3 4 5
+    do
+        if place_term; then exit 0; fi
+        sleep 1
+    done
+) </dev/null >/dev/null 2>&1 &
+
+"$W9BIN/w9tasks" </dev/null >/dev/null 2>&1 &
+exec "$W9BIN/w9launcher"

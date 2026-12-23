@@ -1,0 +1,16 @@
+# W9 Desktop, console login only. Remote logins retain a normal shell.
+W9BIN=/usr/w9desktop/bin
+PATH=$W9BIN:/bin:/usr/bin:/usr/contrib/bin
+W9WRP=192.168.0.8:8088
+EDITOR=vi
+export W9BIN PATH W9WRP EDITOR
+umask 022
+if [ "`tty 2>/dev/null`" = /dev/console ];then
+    WMDIR=/dev/screen
+    export WMDIR
+    if /usr/bin/wmready;then
+        echo "Windows/9000 is already running; not starting another manager."
+    else
+        /usr/bin/wmstart "$W9BIN/w9session"
+    fi
+fi

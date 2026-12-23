@@ -1,0 +1,7 @@
+Archaic 0.14 sources: original comments and notices retained.
+W9 Desktop port and adaptations: HP-UX 7 / 9000/300 networking and
+Windows/9000 rendering, RGB565 framebuffer, low-memory resize strategy,
+native event waits and WRP wrapper/configuration. See docs/handover.md.
+GIF decoding reused in View and Paint with their own native integration.
+Apache 2.0 text supplied in LICENSE. Review upstream source attribution
+before external redistribution; this is the private project's release.
